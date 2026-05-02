@@ -1,17 +1,13 @@
+import { NavLink } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
-interface NavbarProps {
-  currentPage: string;
-  onNavigate: (page: string) => void;
-}
-
-export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
+export default function Navbar() {
   const { user, logout } = useAuth();
 
   const navItems = [
-    { id: "dashboard", label: "Dashboard" },
-    { id: "users", label: "Users" },
-    { id: "reminders", label: "Reminders" },
+    { to: "/dashboard", label: "Dashboard" },
+    { to: "/users", label: "Users" },
+    { to: "/reminders", label: "Reminders" },
   ];
 
   return (
@@ -31,17 +27,19 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
           {/* Nav Links */}
           <div className="flex items-center gap-1">
             {navItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => onNavigate(item.id)}
-                className={`px-4 py-2 rounded-lg text-sm font-medium transition ${
-                  currentPage === item.id
-                    ? "bg-blue-50 text-blue-600"
-                    : "text-gray-600 hover:bg-gray-100"
-                }`}
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className={({ isActive }) =>
+                  `px-4 py-2 rounded-lg text-sm font-medium transition ${
+                    isActive
+                      ? "bg-blue-50 text-blue-600"
+                      : "text-gray-600 hover:bg-gray-100"
+                  }`
+                }
               >
                 {item.label}
-              </button>
+              </NavLink>
             ))}
           </div>
 

@@ -1,5 +1,5 @@
+import { Navigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import LoginPage from "../pages/LoginPage";
 
 interface ProtectedRouteProps {
   children: React.ReactNode;
@@ -8,7 +8,6 @@ interface ProtectedRouteProps {
 export default function ProtectedRoute({ children }: ProtectedRouteProps) {
   const { isAuthenticated, loading } = useAuth();
 
-  // Show loading while checking auth
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
@@ -20,11 +19,9 @@ export default function ProtectedRoute({ children }: ProtectedRouteProps) {
     );
   }
 
-  // If not logged in, show login page
   if (!isAuthenticated) {
-    return <LoginPage />;
+    return <Navigate to="/login" replace />;
   }
 
-  // If logged in, show the protected content
   return <>{children}</>;
 }

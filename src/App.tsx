@@ -1,31 +1,23 @@
-import { useState } from "react";
+import { Navigate, Route, Routes } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Navbar from "./components/Navbar";
 import Dashboard from "./components/Dashboard";
 import UsersList from "./components/UsersList";
 import RemindersList from "./components/RemindersList";
+import LoginPage from "./pages/LoginPage";
 
-function AppContent() {
-  const [currentPage, setCurrentPage] = useState("dashboard");
-
-  const renderPage = () => {
-    switch (currentPage) {
-      case "dashboard":
-        return <Dashboard />;
-      case "users":
-        return <UsersList />;
-      case "reminders":
-        return <RemindersList />;
-      default:
-        return <Dashboard />;
-    }
-  };
-
+function AppLayout() {
   return (
     <div className="min-h-screen bg-gray-50">
-      <Navbar currentPage={currentPage} onNavigate={setCurrentPage} />
-      {renderPage()}
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<Navigate to="/dashboard" replace />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/users" element={<UsersList />} />
+        <Route path="/reminders" element={<RemindersList />} />
+        <Route path="*" element={<Navigate to="/dashboard" replace />} />
+      </Routes>
     </div>
   );
 }
@@ -33,9 +25,17 @@ function AppContent() {
 function App() {
   return (
     <AuthProvider>
-      <ProtectedRoute>
-        <AppContent />
-      </ProtectedRoute>
+      <Routes>
+        <Route path="/login" element={<LoginPage />} />
+        <Route
+          path="/*"
+          element={
+            <ProtectedRoute>
+              <AppLayout />
+            </ProtectedRoute>
+          }
+        />
+      </Routes>
     </AuthProvider>
   );
 }

@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { loginUser, registerUser, getMe } from "../services/api";
 
 // Types
@@ -27,6 +28,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
   const [token, setToken] = useState<string | null>(localStorage.getItem("token"));
   const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
 
   // Check if user is already logged in (on app load)
   useEffect(() => {
@@ -56,6 +58,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     localStorage.setItem("token", data.token);
     setToken(data.token);
     setUser(data.user);
+    navigate("/dashboard", { replace: true });
   };
 
   // Register function
@@ -64,6 +67,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     localStorage.setItem("token", data.token);
     setToken(data.token);
     setUser(data.user);
+    navigate("/dashboard", { replace: true });
   };
 
   // Logout function
@@ -71,6 +75,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     localStorage.removeItem("token");
     setToken(null);
     setUser(null);
+    navigate("/login", { replace: true });
   };
 
   return (
